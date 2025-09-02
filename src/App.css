@@ -1,0 +1,379 @@
+/* Portfolio App Styles */
+.app {
+    min-height: 100vh;
+    background: #f5f3f0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.main {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    width: 100%;
+}
+
+.content-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    min-height: 80vh;
+}
+
+.left-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.header-text {
+    max-width: 800px;
+}
+
+.portfolio-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: #8b7355;
+    margin: 0 0 1.5rem 0;
+    text-transform: uppercase;
+}
+
+.name {
+    font-size: clamp(4rem, 8vw, 6rem);
+    font-weight: 400;
+    line-height: 0.9;
+    color: #2c2c2c;
+    margin: 0 0 1.5rem 0;
+    font-family: 'Times New Roman', serif;
+}
+
+.role {
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #8b7355;
+    margin: 0 0 2.5rem 0;
+    text-transform: uppercase;
+}
+
+.email-btn {
+    background: none;
+    border: none;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: #2c2c2c;
+    cursor: pointer;
+    padding: 0;
+    text-transform: uppercase;
+    position: relative;
+    transition: all 0.3s ease;
+    align-self: flex-start;
+}
+
+.email-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #2c2c2c;
+    transition: all 0.3s ease;
+}
+
+.email-btn:hover::after {
+    width: 0;
+}
+
+.right-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image-container {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.hero-image:hover {
+    transform: translateY(-5px);
+}
+
+/* Accessibility and Performance */
+@media (hover: hover) and (pointer: fine) {
+    .hero-image:hover {
+        transform: translateY(-5px);
+    }
+
+    .email-btn:hover::after {
+        width: 0;
+    }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .hero-image,
+    .email-btn {
+        transition: none;
+    }
+
+    .hero-image:hover {
+        transform: none;
+    }
+}
+
+/* Responsive Design */
+
+/* Large Tablet / Small Desktop */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 1100px;
+        padding: 0 1.5rem;
+    }
+
+    .content-wrapper {
+        gap: 3rem;
+    }
+
+    .header-text {
+        max-width: 600px;
+    }
+}
+
+/* Tablet Portrait */
+@media (max-width: 1024px) {
+    .main {
+        padding: 1.5rem 0;
+    }
+
+    .container {
+        padding: 0 2rem;
+    }
+
+    .content-wrapper {
+        gap: 2.5rem;
+        min-height: 70vh;
+    }
+
+    .name {
+        font-size: clamp(3.5rem, 7vw, 5rem);
+        line-height: 0.95;
+    }
+
+    .portfolio-label {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .role {
+        font-size: 0.8rem;
+        margin-bottom: 2rem;
+        line-height: 1.4;
+    }
+
+    .email-btn {
+        font-size: 0.8rem;
+        padding: 0.5rem 0;
+    }
+
+    .hero-image {
+        max-width: 500px;
+    }
+}
+
+/* Tablet Landscape / Small Tablet Portrait */
+@media (max-width: 768px) {
+    .main {
+        padding: 1rem 0;
+        min-height: auto;
+    }
+
+    .container {
+        padding: 0 1.5rem;
+    }
+
+    .content-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        text-align: center;
+        min-height: auto;
+        padding: 1rem 0;
+    }
+
+    .name {
+        font-size: clamp(2.8rem, 9vw, 4.5rem);
+        line-height: 1;
+        margin-bottom: 1rem;
+    }
+
+    .portfolio-label {
+        margin-bottom: 0.8rem;
+    }
+
+    .role {
+        margin-bottom: 1.8rem;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .email-btn {
+        align-self: center;
+        padding: 0.75rem 0;
+        font-size: 0.9rem;
+        min-height: 44px; /* Touch-friendly minimum */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-image-container {
+        order: -1;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .hero-image {
+        border-radius: 12px;
+    }
+}
+
+/* Mobile Landscape / Large Mobile */
+@media (max-width: 640px) {
+    .container {
+        padding: 0 1.25rem;
+    }
+
+    .content-wrapper {
+        gap: 2rem;
+        padding: 0.5rem 0;
+    }
+
+    .name {
+        font-size: clamp(2.2rem, 11vw, 3.5rem);
+        margin-bottom: 0.8rem;
+    }
+
+    .portfolio-label {
+        font-size: 0.75rem;
+        margin-bottom: 0.6rem;
+    }
+
+    .role {
+        font-size: 0.75rem;
+        margin-bottom: 1.5rem;
+        line-height: 1.3;
+    }
+
+    .hero-image-container {
+        max-width: 380px;
+    }
+}
+
+/* Mobile Portrait */
+@media (max-width: 480px) {
+    .main {
+        padding: 2rem 0;
+    }
+
+    .container {
+        padding: 0 1rem;
+    }
+
+    .content-wrapper {
+        gap: 1.5rem;
+        padding: 0.5rem 0;
+    }
+
+    .name {
+        font-size: clamp(1.8rem, 12vw, 2.8rem);
+        margin-bottom: 0.6rem;
+        line-height: 1.1;
+    }
+
+    .portfolio-label {
+        font-size: 0.7rem;
+        letter-spacing: 0.15em;
+        margin-bottom: 0.5rem;
+    }
+
+    .role {
+        font-size: 0.7rem;
+        margin-bottom: 1.2rem;
+        line-height: 1.2;
+        letter-spacing: 0.05em;
+    }
+
+    .email-btn {
+        font-size: 0.8rem;
+        padding: 1rem 0;
+        min-height: 48px; /* Better touch target */
+        letter-spacing: 0.1em;
+        align-self: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: auto;
+    }
+
+    .hero-image-container {
+        max-width: 320px;
+    }
+
+    .hero-image {
+        border-radius: 8px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+}
+
+/* Small Mobile */
+@media (max-width: 360px) {
+    .container {
+        padding: 0 0.75rem;
+    }
+
+    .name {
+        font-size: clamp(1.5rem, 14vw, 2.2rem);
+        margin-bottom: 0.5rem;
+    }
+
+    .portfolio-label,
+    .role {
+        font-size: 0.65rem;
+    }
+
+    .role {
+        margin-bottom: 1rem;
+    }
+
+    .email-btn {
+        font-size: 0.75rem;
+        align-self: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .hero-image-container {
+        max-width: 280px;
+    }
+}
